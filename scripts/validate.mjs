@@ -52,7 +52,7 @@ for (const file of htmlFiles) {
     ['LinkedIn', 'https://www.linkedin.com/in/abolfazl-naeimi/']
   ]) {
     if (!html.includes(label)) errors.push(`${rel}: footer credit missing ${label}`);
-    if (href && !html.includes(`href="${href}" target="_blank" rel="noopener noreferrer"`)) errors.push(`${rel}: footer link missing/incorrect ${label}`);
+    if (href && !html.includes(`href=\"${href}\" target=\"_blank\" rel=\"noopener noreferrer\"`)) errors.push(`${rel}: footer link missing/incorrect ${label}`);
   }
   if (!/<title>[^<]{3,}<\/title>/i.test(html)) errors.push(`${rel}: missing/empty title`);
   if (!/<meta name="description" content="[^"]{40,}"/i.test(html)) errors.push(`${rel}: missing/short meta description`);
@@ -65,7 +65,7 @@ for (const file of htmlFiles) {
   else canonicalSet.add(canonical);
   if (canonical && !html.includes('name="robots" content="noindex,follow"')) indexCanonicalSet.add(canonical);
   if (!/<meta name="robots" content="index,follow|max-image-preview:large"|<meta name="robots" content="noindex,follow"/i.test(html)) errors.push(`${rel}: missing robots directive`);
-  for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+  for (const match of html.matchAll(/(?:href|src)="(\/[^\"]*)"/g)) {
     const target = routeFile(match[1]);
     try { await stat(target); }
     catch { errors.push(`${rel}: broken local path ${match[1]}`); }
@@ -91,9 +91,9 @@ for (const [label, href] of [
   ['LinkedIn', 'https://www.linkedin.com/in/abolfazl-naeimi/']
 ]) {
   if (!homeHtml.includes(label)) errors.push(`footer credit missing: ${label}`);
-  if (href && !homeHtml.includes(`href="${href}"`)) errors.push(`footer credit link missing or incorrect: ${label}`);
+  if (href && !homeHtml.includes(`href=\"${href}\"`)) errors.push(`footer credit link missing or incorrect: ${label}`);
 }
-if (!homeHtml.includes('class="container footer-credit"') || !homeHtml.includes('class="footer-credit-links"')) errors.push('footer credit layout missing');
+if (!homeHtml.includes('class=\"container footer-credit\"') || !homeHtml.includes('class=\"footer-credit-links\"')) errors.push('footer credit layout missing');
 
 const savedPage = await readFile(path.join(DIST, 'saved/index.html'), 'utf8');
 if (!savedPage.includes('name="robots" content="noindex,follow"')) errors.push('saved page should be noindex');

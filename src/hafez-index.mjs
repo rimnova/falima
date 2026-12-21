@@ -6,7 +6,7 @@ export const hafezIndex = Object.freeze(Array.from({ length: 495 }, (_, index) =
     id: String(2129 + number),
     number,
     slug: `sh${number}`,
-    title: `غزل شمارهٔ ${number.toLocaleString('fa-IR')}`,
+    title: `غزل شمارهٔ ${number.toLocaleString('fa-IR')}`, 
     fullUrl: `/hafez/ghazal/sh${number}`
   });
 }));
