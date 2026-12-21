@@ -1,0 +1,32 @@
+name: Import FALIMA source
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/import-falima-source.yml"
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore source archive
+        run: |
+          set -euo pipefail
+          cat .transfer/part-* > /tmp/FALIMA-CORE-SOURCE.tar.xz
+          test "$(wc -c < /tmp/FALIMA-CORE-SOURCE.tar.xz)" -gt 10000
+          tar -xJf /tmp/FALIMA-CORE-SOURCE.tar.xz -C .
+          rm -rf .transfer
+      - name: Validate release
+        run: npm run release
+      - name: Commit imported source
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Import FALIMA core website source"
+          git push
